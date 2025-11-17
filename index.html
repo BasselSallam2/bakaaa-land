@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welkom bij Baka Amsterdam</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* * Kleurenpalet gebaseerd op het logo:
+         * --bg-color: #FBF5EB (De lichte achtergrond)
+         * --text-color: #4D342B (Het donkerbruin van "BAKA")
+         */
+        
+        :root {
+            --bg-color: #FBF5EB;
+            --text-color: #4D342B;
+            --card-bg: #ffffff;
+        }
+
+        /* Algemene stijlen */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* De hoofdcontainer (de kaart) */
+        .container {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(77, 52, 43, 0.1);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+            transition: transform 0.3s ease;
+        }
+
+        /* Stijl van het logo */
+        .logo {
+            max-width: 150px;
+            margin-bottom: 25px;
+        }
+
+        /* Welkomsttitel */
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0 0 15px 0;
+        }
+
+        /* Welkomsttekst */
+        .welcome-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            opacity: 0.8;
+        }
+
+        /* Container voor de knoppen */
+        .download-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px; /* Ruimte tussen knop Android و knop iOS */
+            align-items: center;
+        }
+
+        /* --- STIJLEN VOOR AFBEELDING-KNOPPEN --- */
+
+        /* Algemene knopstijl (voor de <a> tag) */
+        .btn-image {
+            display: inline-block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Stijl voor de afbeeldingen zelf */
+        .btn-image img {
+            max-width: 220px; 
+            width: 100%;
+            height: auto;
+            transition: all 0.3s ease;
+        }
+
+        /* Hover-effect voor de actieve knop */
+        .btn-image:not(.btn-ios-disabled):hover img {
+            transform: scale(1.04);
+            opacity: 0.9;
+        }
+
+        /* --- NIEUWE STIJLEN (voor iOS 'Binnenkort') --- */
+
+        /* Wrapper voor iOS knop + tekst */
+        .ios-wrapper {
+            text-align: center;
+        }
+
+        /* Stijl voor de uitgeschakelde iOS-knop */
+        .btn-ios-disabled {
+            cursor: not-allowed;
+        }
+        
+        .btn-ios-disabled img {
+            filter: grayscale(100%);
+            opacity: 0.6;
+        }
+        
+        /* Geen hover-effect voor de uitgeschakelde knop */
+        .btn-ios-disabled:hover img {
+            transform: none;
+            opacity: 0.6;
+        }
+        
+        /* Stijl voor de 'Binnenkort beschikbaar'-tekst */
+        .coming-soon-text {
+            font-size: 0.95rem; /* Iets kleiner */
+            font-weight: 600;
+            color: var(--text-color);
+            opacity: 0.7; /* Iets vervaagd */
+            margin-top: 8px; /* Ruimte tussen de knop en de tekst */
+            margin-bottom: 0;
+        }
+        /* --- EINDE NIEUWE STIJLEN --- */
+
+        /* Footer */
+        footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+            <img src="baka-logo.jpg" alt="Baka Amsterdam Logo" class="logo">
+        </header>
+
+        <main>
+            <h1>Welkom bij Baka!</h1>
+            
+            <p class="welcome-text">
+                Vers brood, gebak en het beste van Amsterdam, nu in je zak.
+                Download onze nieuwe app en bestel eenvoudig onderweg.
+            </p>
+
+            <div class="download-buttons">
+                <a href="https://play.google.com/store/apps/details?id=com.baka.amsterdam.nasser" class="btn-image">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Downloaden op Google Play">
+                </a>
+                
+                <div class="ios-wrapper">
+                    <a href="#" class="btn-image btn-ios-disabled" onclick="return false;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="Download on the App Store">
+                    </a>
+                    <p class="coming-soon-text">
+                        Binnenkort beschikbaar
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Baka Amsterdam. Alle rechten voorbehouden.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
